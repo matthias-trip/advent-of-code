@@ -22,15 +22,18 @@ nonisolated(unsafe) let challengesByYear: [Int: [any AdventChallenge.Type]] = [
     Day05_2025.self,
     Day06_2025.self,
     Day07_2025.self
+  ],
+  2026: [
+    Day01_2026.self
   ]
 ]
 
 // Default year for convenience
-let defaultYear = 2025
+let defaultYear = 2026
 
 @main
 struct AdventOfCode: AsyncParsableCommand {
-  @Option(name: .shortAndLong, help: "The year of the challenge (e.g., 2024, 2025).")
+  @Option(name: .shortAndLong, help: "The year of the challenge (e.g., 2025, 2026).")
   var year: Int?
 
   @Argument(help: "The day of the challenge. For December 1st, use '1'.")

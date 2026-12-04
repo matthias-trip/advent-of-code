@@ -36,11 +36,15 @@ Sources/
 │   └── Day02_2024.swift
 ├── 2025/
 │   └── Day01_2025.swift
+├── 2026/
+│   └── Day01_2026.swift
 ├── Resources/
 │   ├── 2024/
 │   │   ├── Day01.txt
 │   │   └── Day02.txt
-│   └── 2025/
+│   ├── 2025/
+│   │   └── Day01.txt
+│   └── 2026/
 │       └── Day01.txt
 ├── AdventChallenge.swift
 └── AdventOfCode.swift
@@ -50,7 +54,7 @@ To start a new day's challenge:
 
 1. Create the source file `Sources/{year}/Day{XX}_{year}.swift` (e.g., `Day01_2024.swift`)
 2. Add your input data to `Sources/Resources/{year}/Day{XX}.txt`
-3. Register the challenge type in `AdventOfCode.swift`
+3. Register the challenge type in `AdventOfCode.swift` (and bump `defaultYear` when starting a new year)
 
 Each challenge struct should conform to `AdventChallenge` and specify its year:
 
