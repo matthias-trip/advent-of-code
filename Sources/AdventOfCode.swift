@@ -24,7 +24,8 @@ nonisolated(unsafe) let challengesByYear: [Int: [any AdventChallenge.Type]] = [
     Day07_2025.self
   ],
   2026: [
-    Day01_2026.self
+    Day01_2026.self,
+    Day02_2026.self
   ]
 ]
 
