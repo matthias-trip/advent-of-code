@@ -33,13 +33,20 @@ struct Day05_2026: AdventChallenge {
         return value == 0 ? Int(button)! : Int(digits + button)!
     }
 
-    func reachable(presses: Int) -> Set<Int> {
+    func reachable(presses: Int = .max, limit: Int = .max) -> Set<Int> {
         var seen: Set<Int> = [0]
-        var current: Set<Int> = [0]
+        var frontier: Set<Int> = [0]
+        var step = 0
 
-        for _ in 0..<presses {
-            current = Set(current.flatMap { value in buttons.map { press($0, on: value) } })
-            seen.formUnion(current)
+        while !frontier.isEmpty && step < presses {
+            frontier = Set(frontier.flatMap { value in
+                buttons.map { button in
+                    let next = press(button, on: value)
+                    return next > limit ? value : next
+                }
+            }).subtracting(seen)
+            seen.formUnion(frontier)
+            step += 1
         }
 
         return seen
@@ -47,5 +54,9 @@ struct Day05_2026: AdventChallenge {
 
     func part1() async throws -> Any {
         reachable(presses: 3).reduce(0, +)
+    }
+
+    func part2() async throws -> Any {
+        reachable(limit: 9999).reduce(0, +)
     }
 }
