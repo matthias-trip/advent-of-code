@@ -39,4 +39,24 @@ struct Day03_2026: AdventChallenge {
 
         return squares
     }
+
+    func part2() async throws -> Any {
+        var squares = 0
+
+        for pair in treePositions.combinations(ofCount: 2) {
+            let a = pair[0], b = pair[1]
+            let dRow = b.row - a.row
+            let dCol = b.col - a.col
+
+            for sign in [1, -1] {
+                let c = Position(row: b.row + sign * dCol, col: b.col - sign * dRow)
+                let d = Position(row: a.row + sign * dCol, col: a.col - sign * dRow)
+                if treeSet.contains(c) && treeSet.contains(d) {
+                    squares += 1
+                }
+            }
+        }
+
+        return squares / 4
+    }
 }
