@@ -27,4 +27,8 @@ struct Day04_2026: AdventChallenge {
     func part1() async throws -> Any {
         barcodes.map(shortestInstructions).reduce(0, +)
     }
+
+    func part2() async throws -> Any {
+        shortestInstructions(barcodes.flatMap { $0 })
+    }
 }
